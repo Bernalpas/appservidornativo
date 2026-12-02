@@ -127,7 +127,6 @@ const sendWelcomeEmail = async (email, nombre) => {
     return { ok: true, messageId: info.messageId };
   } catch (error) {
     console.error("Error al enviar correo de bienvenida:", error);
-    throw error;
   }
 };
 

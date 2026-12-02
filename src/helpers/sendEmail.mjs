@@ -5,8 +5,8 @@ const sendWelcomeEmail = async (email, nombre) => {
   // 1. Configuramos el transportador
   const transporter = nodemailer.createTransport({
     host: process.env.EMAIL_HOST,
-    port: Number(process.env.EMAIL_PORT) || 587,
-    secure: false, // true para puerto 465, false para 587 (STARTTLS)
+    port: process.env.EMAIL_PORT,
+    secure: true, // true para puerto 465, false para 587 (STARTTLS)
     auth: {
       user: process.env.EMAIL_AUTH_USER,
       pass: process.env.EMAIL_AUTH_PASSWORD, //no funciona porque no tiene el password

@@ -118,11 +118,7 @@ const registerUser = async (req, res) => {
         customStyle: "login",
       }
     );
-
   }
-
-
-  
 }
 
 // Login de usuarios
@@ -213,14 +209,19 @@ const loginUser = async (req, res) => {
         customStyle: "login",
       }
     );
-
   }
+}
 
-
+// Logout de usuarios
+const logoutUser = (req, res) => {
+  res.clearCookie("token");
+  //res.json({ message: "Logout exitoso" });
+  res.redirect("/login");
 }
 
 
 export { 
   registerUser,
-  loginUser
+  loginUser,
+  logoutUser
 }

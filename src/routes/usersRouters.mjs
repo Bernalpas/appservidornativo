@@ -7,7 +7,8 @@ import { check, body } from "express-validator"
 
 import { 
   registerUser,
-  loginUser
+  loginUser,
+  logoutUser
   } from "../controllers/usersControllers.mjs";
 
 // importamos el middleware de rateLimit
@@ -15,6 +16,7 @@ import { loginLimiter } from "../middlewares/rateLimit.mjs";
 
 // es ruta responde a /api/users
 
+//Ruta del registro
 router.post(
   "/register", //ruta
   [
@@ -41,6 +43,11 @@ router.post(
   loginUser //controlador
 )
 
+//Ruta de logout
+router.get(
+  "/logout", //ruta
+  logoutUser //controlador
+)
 
 
 
